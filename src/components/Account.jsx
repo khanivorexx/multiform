@@ -5,17 +5,14 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
-  CardAction,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import Script from "next/script";
+import PaperCrumple from "@/components/PaperCrumple";
 
 const spacingOptions = [
   {
@@ -42,9 +39,37 @@ const spacingOptions = [
 
 export function Account({ daraa }) {
   const [spacing, setSpacing] = React.useState("4");
+  const [headerImg, setHeaderImg] = React.useState("");
+
   const selectedSpacing = spacingOptions.find(
     (option) => option.value === spacing,
   );
+
+  React.useEffect(() => {
+    const canvas = document.createElement("canvas");
+    const dpr = 2; // Тод харагдуулах
+    canvas.width = 330 * dpr;
+    canvas.height = 68 * dpr;
+    const ctx = canvas.getContext("2d");
+
+    if (ctx) {
+      ctx.scale(dpr, dpr);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, 330, 68);
+
+      // Гарчиг
+      ctx.fillStyle = "#09090b";
+      ctx.font = "bold 18px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Create your account", 4, 26);
+
+      // Дэд гарчиг
+      ctx.fillStyle = "#71717a";
+      ctx.font = "13px system-ui, -apple-system, sans-serif";
+      ctx.fillText("Step 1 of 3 - Set up your login credentials.", 4, 48);
+
+      setHeaderImg(canvas.toDataURL("image/png"));
+    }
+  }, []);
 
   return (
     <div className="mx-auto grid w-full max-w-sm gap-4 m-7">
@@ -72,11 +97,12 @@ export function Account({ daraa }) {
         </div>
       </div>
       <Card className={selectedSpacing?.className}>
-        <CardHeader>
-          <CardTitle className="font-bold">Create your account</CardTitle>
-          <CardDescription>
-            Step 1 of 3 - Set up your login credentials.
-          </CardDescription>
+        <CardHeader className="pb-2">
+          <div className="w-full h-[68px] flex items-center justify-center overflow-hidden rounded-md cursor-grab active:cursor-grabbing">
+            {headerImg && (
+              <PaperCrumple src={headerImg} width={330} height={68} />
+            )}
+          </div>
         </CardHeader>
         <CardContent>
           <form>
